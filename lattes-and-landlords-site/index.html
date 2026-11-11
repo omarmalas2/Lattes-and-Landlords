@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d140e">
+<title>Lattes and Landlords: cafés and home values in New York City</title>
+<meta property="og:title" content="Lattes and Landlords">
+<meta name="description" content="Lattes and Landlords. A story map of New York City ZIP areas: do new cafés open before home prices rise, or after? GGR 377, Assignment 2, Omar Malas.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<a class="skip" href="#intro">Skip to the story</a>
+
+<nav class="awning" aria-label="Story navigation">
+  <a class="awning-brand" href="#top">Lattes and Landlords</a>
+  <p class="awning-now" id="now" aria-hidden="true"></p>
+  <div class="awning-dots">
+    <a href="#fig1" aria-label="Figure 1: Where cafés open">1</a>
+    <a href="#fig2" aria-label="Figure 2: Where home values rose">2</a>
+    <a href="#fig3" aria-label="Figure 3: Who lives there">3</a>
+    <a href="#fig4" aria-label="Figure 4: Cafés, prices and residents">4</a>
+    <a href="#fig5" aria-label="Figure 5: Café share over time">5</a>
+  </div>
+  <div class="awning-progress" aria-hidden="true"><span id="bar"></span></div>
+</nav>
+
+<header class="hero dark" id="top" data-chapter="">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="course">GGR 377 Urban Data Analytics, University of Toronto<br>Assignment 2: Story map, November 2026</p>
+      <h1 class="title" aria-label="Lattes and Landlords"><span class="line" aria-hidden="true"><span>Lattes and</span></span><span class="line" aria-hidden="true"><span>Landlords</span></span></h1>
+      <p class="deck">New cafés in New York City open where white-collar residents live, not where home prices rose fastest.</p>
+      <p class="byline">By Omar Malas</p>
+    </div>
+    <figure class="hero-photo">
+      <div class="photo-frame"><img src="assets/park-at-kims.jpg" width="673" height="845" alt="The street front of Park at Kims, a café at 119 Elizabeth Street, under a black awning. Two people sit on a wooden bench outside, with a bicycle parked to the left." data-parallax></div>
+      <figcaption>Park at Kims, 119 Elizabeth Street, New York. Photo from The Roadbook blog.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="intro tone-paper" id="intro" aria-labelledby="intro-h" data-chapter="The question">
+<div class="wrap">
+  <div class="intro-grid">
+  <h2 id="intro-h">The question</h2>
+  <div>
+  <div class="prose">
+    <p>Cafés are often read as an early sign that a neighbourhood is changing. Papachristos and colleagues (2011) used coffee shops as a marker of gentrification in Chicago, and Glaeser, Kim and Luca (2018) used Yelp data to track neighbourhood change. This story map asks the question for New York City, one ZIP area at a time, with open data: do cafés and juice bars open before home prices rise, or after?</p>
+    <p>Five figures follow. Figure 1 shows where cafés open, Figure 2 where home values rose, and Figure 3 who lives in those areas. Figure 4 lines the three up, and Figure 5 checks whether cafés grew faster once prices had climbed.</p>
+  </div>
+  <div class="answer">
+    <p><strong>Short answer.</strong> The data does not show cafés opening where prices rose fastest. Areas where home values rose most between 2014 and 2023 have a smaller café share of new permits than areas where values rose least or fell. What does line up with café openings is the share of residents in white-collar jobs.</p>
+  </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<!-- FIGURE 1 -->
+<section class="fig tone-paper" id="fig1" aria-labelledby="fig1-h" data-chapter="Where cafés open" data-fig="1">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">1</span>
+    <div>
+      <h2 id="fig1-h"><span class="sr-only">Figure 1: </span>Cafés cluster in Manhattan and north Brooklyn</h2>
+      <p class="fig-lede">Cafés and juice bars are about 1 in 8 of the city's new food-business permits.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><img src="assets/map1.png" width="1280" height="720" alt="Map of New York City ZIP areas shaded by the café and juice-bar share of new food-business permits from 2023 to October 2026. The darkest areas run from the Upper West Side through north Brooklyn, plus Ridgewood and Rego Park in Queens."></div>
+    <figcaption>Source: NYC Department of Health and Mental Hygiene, Restaurant Inspection Results (NYC Open Data), accessed Nov 5, 2026; NYC Modified ZIP Code Tabulation Areas. Map created by Omar Malas using kepler.gl; data preparation assisted by AI (Claude, Anthropic).</figcaption>
+  </figure>
+  <div class="fig-text">
+    <div>
+      <h3>What it shows</h3>
+      <p>Cafés and juice bars make up 11.9% of the 9,804 new food-business permits issued across the city from January 2023 to October 2026 (1,166 permits). By borough, the share runs from 7.7% in the Bronx to 13.9% in Manhattan.</p>
+      <p>The darkest areas run from the Upper West Side through north Brooklyn, plus Ridgewood and Rego Park in Queens. SoHo–Greenwich Village (10012) is the highest at 24.5%, or 39 of 159 permits.</p>
+    </div>
+    <div>
+      <h3>How it was made</h3>
+      <p>I counted an establishment as a new permit when it had a "Pre-permit (Operational) / Initial Inspection" on or after 1 January 2023. I called it café-type when its cuisine is "Coffee/Tea" or "Juice, Smoothies, Fruit Salads".</p>
+      <p>The counts were joined to the City's ZIP areas, which merge some small ZIPs. Areas with fewer than 30 new permits are grey, because a single café moves their share by 2 to 3 points.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FIGURE 2 -->
+<section class="fig tone-oat" id="fig2" aria-labelledby="fig2-h" data-chapter="Where home values rose" data-fig="2">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">2</span>
+    <div>
+      <h2 id="fig2-h"><span class="sr-only">Figure 2: </span>Home values rose most outside Manhattan</h2>
+      <p class="fig-lede">In Zillow's index, Manhattan's typical home value fell while the outer boroughs climbed.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><img src="assets/map2.jpg" width="1280" height="720" alt="Map of New York City ZIP areas shaded by the change in typical home value from December 2014 to December 2023. Manhattan is mostly pale, where values fell or rose little. Staten Island, the Bronx and southeast Queens are darkest."></div>
+    <figcaption>Source: Zillow Research, Home Value Index by ZIP (accessed Nov 9, 2026); NYC Modified ZIP Code Tabulation Areas. Map created by Omar Malas using kepler.gl; data preparation assisted by AI (Claude, Anthropic).</figcaption>
+  </figure>
+  <div class="fig-text">
+    <div>
+      <h3>What it shows</h3>
+      <p>Across the 168 ZIP areas with price data, the median area gained 38% between December 2014 and December 2023. Manhattan is the exception: its median was −6.5%, and values fell in 25 of its 43 areas.</p>
+      <p>Staten Island (median +56%), the Bronx (+47%), Queens (+46%) and Brooklyn (+38%) all rose more. The largest gain is in Queens (11436, +109%).</p>
+    </div>
+    <div>
+      <h3>How it was made</h3>
+      <p>I took Zillow's Home Value Index (all homes, mid-tier, seasonally adjusted) for each ZIP in December 2014 and December 2023 and calculated the percentage change. Where a City area combines several ZIPs, I averaged the ZIPs Zillow covers. Nine areas have no usable series and are grey.</p>
+      <p>The index covers houses and condos but not co-ops, which are a large part of Manhattan's housing, so Manhattan's values rest on a thinner sample.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FIGURE 3 -->
+<section class="fig tone-paper" id="fig3" aria-labelledby="fig3-h" data-chapter="Who lives there" data-fig="3">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">3</span>
+    <div>
+      <h2 id="fig3-h"><span class="sr-only">Figure 3: </span>Café openings track white-collar neighbourhoods</h2>
+      <p class="fig-lede">Thirteen of the 15 areas with the biggest café shares have at least 40% white-collar residents.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><img src="assets/map3.jpg" width="1280" height="720" alt="Map of New York City ZIP areas shaded by the share of employed residents in management, business, science and arts occupations. Manhattan and parts of north Brooklyn are darkest. Black outlines mark the 15 areas where cafés are 18 percent or more of new permits."></div>
+    <figcaption>Source: U.S. Census Bureau, American Community Survey 5-year estimates 2015–2019, Data Profile DP03; NYC Modified ZIP Code Tabulation Areas; café share from Figure 1. Map created by Omar Malas using kepler.gl; data preparation assisted by AI (Claude, Anthropic).</figcaption>
+  </figure>
+  <div class="fig-text">
+    <div>
+      <h3>What it shows</h3>
+      <p>White-collar share here is the share of employed residents in management, business, science and arts occupations. It stands in for the people who might work from a café or buy from one.</p>
+      <p>It is highest in Manhattan, where five areas pass 76%, and lowest in the Bronx and one Queens area, where five areas are under 18%. The black outlines mark the 15 areas where cafés are 18% or more of new permits. Thirteen of them have a white-collar share of 40% or more, and eleven have 50% or more.</p>
+    </div>
+    <div>
+      <h3>How it was made</h3>
+      <p>The data is from the American Community Survey 5-year estimates for 2015–19 (table DP03, "Management, business, science, and arts occupations"), matched to ZIP areas by ZCTA code. Where an area combines several ZIPs, I weighted by population.</p>
+      <p>I used 2015–19 so the measure comes before the price and permit periods. Four small areas have fewer than 5,000 residents, so their estimates are less reliable.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INTERLUDE -->
+<section class="pin dark" id="turn" aria-label="Interlude: three maps, three patterns" data-chapter="Taking stock">
+  <div class="pin-stage">
+    <div class="wrap pin-grid">
+      <figure class="pin-photo">
+        <div class="photo-frame"><img src="assets/cafe-grumpy.jpg" width="1024" height="707" alt="A barista in a green shirt steams milk at a chrome espresso machine. Rows of orange cups sit warming on top of it, with two coffee grinders and a vase of orange flowers beside it, against a brick wall." data-pin-zoom></div>
+        <figcaption>Photo: <a href="https://www.flickr.com/photos/premshree/3527055725/">Cafe Grumpy in Greenpoint</a> by Premshree Pillai.</figcaption>
+      </figure>
+      <div class="pin-text">
+        <p class="pin-line">Three maps, three patterns.</p>
+        <p class="pin-line">Cafés cluster where white-collar residents live.</p>
+        <p class="pin-line">Home values rose most in other places.</p>
+        <p class="pin-line">So what do new cafés follow?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURE 4 -->
+<section class="fig tone-oat" id="fig4" aria-labelledby="fig4-h" data-chapter="Cafés, prices and people" data-fig="4">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">4</span>
+    <div>
+      <h2 id="fig4-h"><span class="sr-only">Figure 4: </span>Café share follows who lives there, not how fast prices rose</h2>
+      <p class="fig-lede">The same café share is plotted against price growth on the left and white-collar share on the right.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame chart" id="scatter-chart">
+      <p class="chart-title">Café share against price growth and white-collar share</p>
+      <p class="chart-sub">ZIP areas with 30 or more new permits and a Zillow price series. Café share is the share of new food-business permits that are cafés or juice bars, 2023 to October 2026.</p>
+      <ul class="legend" id="scatter-legend"></ul>
+      <div class="panels">
+        <div>
+          <p class="panel-title">A. Price growth, 2014 to 2023</p>
+          <div class="plotwrap" id="scatter-a"></div>
+        </div>
+        <div>
+          <p class="panel-title">B. White-collar share of residents, 2015–19</p>
+          <div class="plotwrap" id="scatter-b"></div>
+        </div>
+      </div>
+      <p class="chart-note">Hover over a dot for its values. r is the correlation coefficient. Neutral grey dots are all boroughs other than Manhattan.</p>
+      <details class="table-view"><summary>View the data as a table</summary><div class="tablewrap" id="scatter-table"></div></details>
+    </div>
+    <figcaption>Source: NYC Department of Health and Mental Hygiene (permits); Zillow Research (home values); U.S. Census Bureau, ACS 2015–2019 (white-collar share). Chart created by Omar Malas; data preparation and chart code assisted by AI (Claude, Anthropic).</figcaption>
+  </figure>
+  <div class="fig-text">
+    <div>
+      <h3>What it shows</h3>
+      <p>Each dot is one ZIP area, 100 in all. In panel A, areas where prices rose faster have a lower café share (r = −0.37). In panel B, areas with more white-collar residents have a higher café share (r = +0.55).</p>
+      <p>Split into quarters, the areas with the slowest price growth have a café share of 13.9% of new permits, against 8.6% in the fastest quarter. For white-collar share the pattern runs the other way: 7.2% in the lowest quarter and 14.7% in the highest.</p>
+    </div>
+    <div>
+      <h3>Reading it carefully</h3>
+      <p>Panel A is largely a Manhattan story. Manhattan's areas sit at the left, with high café shares, because Zillow's index fell or stayed flat there. Without Manhattan the correlation in panel A weakens to −0.22 (68 areas), while panel B holds at +0.49.</p>
+      <p>A first-pass regression on the 99 areas with 5,000 or more residents agrees. With price growth, the 2014 price level and white-collar share in one model, price growth has no clear link to café share (0.97 points for a doubling of home values, 95% interval −3.3 to 5.2). Each extra point of white-collar share goes with 0.12 more points of café share (interval 0.04 to 0.19). I test this properly in Assignment 3.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FIGURE 5 -->
+<section class="fig tone-paper" id="fig5" aria-labelledby="fig5-h" data-chapter="Café share over time" data-fig="5">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">5</span>
+    <div>
+      <h2 id="fig5-h"><span class="sr-only">Figure 5: </span>Café share grew everywhere, and no faster where prices rose first</h2>
+      <p class="fig-lede">Areas where prices rose fastest from 2014 to 2019 had the lowest café share in 2014 and still had the lowest in 2023.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame chart" id="lines-chart">
+      <p class="chart-title">Cafés as a share of all eating places, 2014 to 2023</p>
+      <p class="chart-sub">164 ZIP areas with 5,000 or more residents, grouped in thirds by how fast home values rose from 2014 to 2019.</p>
+      <ul class="legend" id="lines-legend"></ul>
+      <div class="plotwrap" id="lines-plot" style="margin-top:16px"></div>
+      <p class="chart-note">Hover over the chart, or focus it and use the left and right arrow keys, to compare the three groups in each year.</p>
+      <details class="table-view"><summary>View the data as a table</summary><div class="tablewrap" id="lines-table"></div></details>
+    </div>
+    <figcaption>Source: U.S. Census Bureau, ZIP Code Business Patterns 2014, 2019 and 2023 (NAICS 722515 and 7225); Zillow Research. Chart created by Omar Malas; data preparation and chart code assisted by AI (Claude, Anthropic).</figcaption>
+  </figure>
+  <div class="fig-text">
+    <div>
+      <h3>What it shows</h3>
+      <p>Café share rose in every group between 2014 and 2023: by 4.8 points where prices rose slowest, 4.1 in the middle group and 3.4 where they rose fastest.</p>
+      <p>If cafés followed price increases, the fastest-growth group would pull ahead after 2019. It did not. It started lowest, at 10.1% in 2014, and ended lowest, at 13.5% in 2023.</p>
+    </div>
+    <div>
+      <h3>How it was made</h3>
+      <p>Café share is establishments in NAICS 722515 (snack and nonalcoholic beverage bars) divided by all establishments in NAICS 7225 (restaurants and other eating places), summed over the areas in each group. This source counts only businesses with employees, so it covers a different set of businesses than Figure 1. The two still point the same way: across 103 areas, the 2023 café share and the permit share correlate at r = 0.53.</p>
+      <p>Thirty-two of the 55 areas in the slowest-growth group are in Manhattan. This is a comparison between groups of areas, not a test for any one neighbourhood.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="close dark" id="meaning" aria-labelledby="meaning-h" data-chapter="What this suggests">
+  <div class="wrap close-grid">
+    <div class="close-copy">
+      <h2 id="meaning-h">What this suggests</h2>
+      <p>For New York City ZIP areas, I find no sign that cafés and juice bars open where prices have already climbed, and no sign that they come first. What lines up with café openings is the kind of resident. Areas with more white-collar workers have a larger café share of new permits, and the link to price growth fades once I account for that and for starting prices.</p>
+      <p>If cafés signal neighbourhood change, they may be signalling who lives there. That is a different claim from predicting that home values will rise.</p>
+      <p>Assignment 3 tests this with regression models that add income, education, renting, ethnicity and car access as controls. It checks both directions of timing, whether cafés follow price growth or lead it, and tests whether neighbouring areas share the same errors.</p>
+    </div>
+    <figure class="close-photo">
+      <div class="photo-frame"><img src="assets/park-at-kims-wide.jpg" width="673" height="360" alt="The black awning and glass front of Park at Kims, with two people sitting outside on a bench." data-parallax></div>
+      <figcaption>Park at Kims, 119 Elizabeth Street. Photo from The Roadbook blog.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="after tone-paper" id="limits" aria-labelledby="limits-h" data-chapter="Limits">
+  <div class="wrap">
+    <h2 id="limits-h">Limits to keep in mind</h2>
+    <ul class="limits">
+        <li>These are patterns across ZIP areas. They do not describe individual people or businesses.</li>
+        <li>The inspection file lists only active restaurants and has about three years of history, so it cannot give a pre-2023 baseline on its own.</li>
+        <li>Zillow's index is a modelled estimate that leaves out co-ops, and it is thinnest in Manhattan.</li>
+        <li>Price growth ends in December 2023, while the permit period runs from January 2023 to October 2026.</li>
+        <li>Restaurants choose their own cuisine label, so "Coffee/Tea" is not a perfect definition of a café.</li>
+        <li>Areas with 30 to 60 new permits swing by 2 to 3 points with one café. The census white-collar figures have margins of error that I have not shown.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="after tone-oat" id="method" aria-labelledby="method-h" data-chapter="Data and ethics">
+<div class="wrap">
+  <h2 id="method-h">Data, ethics and AI use</h2>
+  <div class="two-up">
+    <div>
+      <h3>Data sources</h3>
+      <ul class="sources">
+        <li><strong>New permits and cafés:</strong> NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/d/43nn-pn8j">Restaurant Inspection Results</a>, NYC Open Data, accessed Nov 5, 2026.</li>
+        <li><strong>Boundaries:</strong> <a href="https://data.cityofnewyork.us/d/pri4-ifjk">NYC Modified ZIP Code Tabulation Areas</a>, NYC Open Data, simplified for display.</li>
+        <li><strong>Home values:</strong> Zillow Research, <a href="https://www.zillow.com/research/data/">Home Value Index (ZHVI), ZIP level</a>, accessed Nov 9, 2026.</li>
+        <li><strong>Residents:</strong> U.S. Census Bureau, <a href="https://data.census.gov">American Community Survey</a> 5-year estimates 2015–2019, Data Profile tables DP03 and DP05.</li>
+        <li><strong>Photographs:</strong> Park at Kims, 119 Elizabeth Street, from The Roadbook blog; <a href="https://www.flickr.com/photos/premshree/3527055725/">Cafe Grumpy in Greenpoint</a> by Premshree Pillai (Flickr).</li>
+        <li><strong>Café history:</strong> U.S. Census Bureau, <a href="https://www.census.gov/data/developers/data-sets/cbp-zbp.html">ZIP Code Business Patterns</a>, 2014, 2019 and 2023.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ethics</h3>
+      <p>Every result describes ZIP areas, not people, so it should not be read as a statement about any resident. I report café openings as a pattern and do not claim they cause displacement or rising prices. The maps and charts name no business. The data covers only active restaurants, businesses with employees, and market-rate homes, so it leaves out parts of the neighbourhood economy.</p>
+      <h3 style="margin-top:1.2em">AI use</h3>
+      <p>I used Claude (Anthropic) to prepare and join the datasets, run the calculations, and code the website. Key figures were checked against the source files.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="after tone-paper" id="refs" aria-labelledby="refs-h" data-chapter="References">
+<div class="wrap">
+  <h2 id="refs-h">References</h2>
+  <div class="refs">
+    <p>Glaeser, E., Kim, H., &amp; Luca, M. (2018). Nowcasting gentrification: Using Yelp data to quantify neighborhood change. <em>AEA Papers and Proceedings, 108</em>, 77–82.</p>
+    <p>Papachristos, A., Smith, C., Scherer, M., &amp; Fugiero, M. (2011). More coffee, less crime? Gentrification and neighborhood crime rates in Chicago, 1991 to 2005. <em>City &amp; Community, 10</em>(3), 215–240.</p>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <p class="foot-title">Lattes and Landlords</p>
+    <p>Omar Malas, GGR 377 Urban Data Analytics, Department of Geography &amp; Planning, University of Toronto.</p>
+    <p>Assignment 2: Story map, due November 16, 2026.</p>
+  </div>
+</footer>
+
+<noscript><div class="wrap">The charts in Figures 4 and 5 need JavaScript to display.</div></noscript>
+
+<script src="assets/data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
