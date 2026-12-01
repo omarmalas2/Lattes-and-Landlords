@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d140e">
+<title>Lattes and Landlords, Part 2: who moves first, cafés or prices?</title>
+<meta property="og:title" content="Lattes and Landlords, Part 2">
+<meta name="description" content="Research project on New York City ZIP areas: do cafés lead or follow home prices? Regression, timing tests and a spatial check. GGR 377, Assignment 3, Omar Malas.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<a class="skip" href="#question">Skip to the research</a>
+
+<nav class="awning" aria-label="Research navigation">
+  <a class="awning-brand" href="index.html" title="Back to the story map (Part 1)">Lattes and Landlords</a>
+  <p class="awning-now" id="now" aria-hidden="true"></p>
+  <div class="awning-dots">
+    <a href="#f1" aria-label="Figure 1: Four kinds of ZIP area">1</a>
+    <a href="#f2" aria-label="Figure 2: What the models find">2</a>
+    <a href="#f3" aria-label="Figure 3: Newest openings">3</a>
+    <a href="#f4" aria-label="Figure 4: Spatial check">4</a>
+  </div>
+  <div class="awning-progress" aria-hidden="true"><span id="bar"></span></div>
+</nav>
+
+<header class="hero dark" id="top" data-chapter="">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="course">GGR 377 Urban Data Analytics, University of Toronto<br>Assignment 3: Urban research with big data, December 2026</p>
+      <h1 class="title title-sm" aria-label="Who moves first, cafés or prices?"><span class="line" aria-hidden="true"><span>Who moves first,</span></span><span class="line" aria-hidden="true"><span>cafés or prices?</span></span></h1>
+      <p class="deck">Part 2 of Lattes and Landlords. Across about 165 New York City ZIP areas, I find no clear order between café openings and home-price growth.</p>
+      <p class="byline">By Omar Malas &middot; <a href="index.html">Read Part 1, the story map</a></p>
+    </div>
+    <figure class="hero-photo">
+      <div class="photo-frame" style="--ar: 1024 / 707"><img src="assets/cafe-grumpy.jpg" width="1024" height="707" alt="A barista in a green shirt steams milk at a chrome espresso machine, with rows of orange cups warming on top." data-parallax></div>
+      <figcaption>Photo: <a href="https://www.flickr.com/photos/premshree/3527055725/">Cafe Grumpy in Greenpoint</a> by Premshree Pillai.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="intro tone-paper" id="question" aria-labelledby="question-h" data-chapter="Question and hypotheses">
+<div class="wrap">
+  <div class="intro-grid">
+    <h2 id="question-h">Research question and hypotheses</h2>
+    <div>
+      <div class="prose">
+        <p>Cafés are often read as an early sign of neighbourhood change. Papachristos and colleagues (2011) linked coffee shops to gentrification in Chicago, and Glaeser, Kim and Luca (2018) found with Yelp data that new cafés predict later price growth. Part 1 of this project mapped the pattern across New York City and suggested something different: cafés cluster where white-collar residents live, and home values rose most in other places. Part 2 tests that more carefully.</p>
+        <p><strong>Research question.</strong> Do cafés and juice bars arrive in New York City ZIP areas before home values rise, or after, and do cafés still tell us anything about home values once we account for who lives there?</p>
+        <p>I split it into three parts. <strong>Q1 (level):</strong> are café-heavy ZIP areas more expensive, comparing areas with similar residents? <strong>Q2 (timing):</strong> do cafés follow price growth, lead it, or both? <strong>Q3 (recent openings):</strong> are the newest café-type permits (2023 to October 2026) appearing where prices had already risen?</p>
+      </div>
+      <ul class="hyp">
+        <li><span class="hyp-tag">H1</span><span><strong>Level.</strong> Café share is positively correlated with home values, but the link shrinks toward zero once white-collar share, income, renting and other resident characteristics are controlled for.</span></li>
+        <li><span class="hyp-tag">H2</span><span><strong>Timing.</strong> There is no clear order. Earlier price growth does not predict later café growth, and earlier café growth does not predict later price growth.</span></li>
+        <li><span class="hyp-tag">H3</span><span><strong>Recent openings.</strong> New café permits are not concentrated where prices rose fastest, and are more closely tied to white-collar share.</span></li>
+      </ul>
+      <div class="answer">
+        <p><strong>Short answer.</strong> The results are consistent with all three hypotheses. Neither timing model shows a clear effect, and café share's link to home values mostly disappears once resident characteristics are included. What lines up with new cafés is the share of white-collar residents.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="after tone-oat" id="data" aria-labelledby="data-h" data-chapter="Data and methods">
+<div class="wrap">
+  <h2 id="data-h">Data and methods</h2>
+  <div class="two-up">
+    <div>
+      <h3>Data</h3>
+      <ul class="sources">
+        <li><strong>Café permits (open data).</strong> NYC Department of Health Restaurant Inspection Results. A new permit is a pre-permit initial inspection. The new-permit café share is the number of new permits labelled "Coffee/Tea" or "Juice, Smoothies, Fruit Salads", divided by all new permits in the ZIP area, from January 2023 to October 2026. I treat ZIP areas with 30 or more new permits as classified.</li>
+        <li><strong>Café history (open data).</strong> Census County Business Patterns, 2014, 2019 and 2023. Café share is establishments in NAICS 722515 divided by all eating places (NAICS 7225). This supplies the history that the inspection file lacks, because the inspection file lists only active restaurants.</li>
+        <li><strong>Home values (big data).</strong> Zillow Home Value Index for all homes, mid-tier, smoothed and seasonally adjusted, in December 2014, 2019 and 2023. I use natural logs, so a change of 100 times the log difference is roughly a percent change.</li>
+        <li><strong>Residents (census).</strong> American Community Survey 5-year estimates, 2015 to 2019: share of employed residents in management, business, science and arts occupations (white-collar), median household income, share of renters, share non-Hispanic white, share of households with no vehicle, and population.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sample and models</h3>
+      <p>The unit is a NYC modified ZIP code tabulation area. I keep areas with at least 5,000 residents and a Zillow series. That leaves 165 to 168 areas, depending on the model. Where an area combines several ZIP codes, prices are averaged and census values are population-weighted.</p>
+      <p>All models are ordinary least squares with heteroskedasticity-robust standard errors, and include borough indicators. "Clear" means the 95% confidence interval excludes zero.</p>
+      <ul class="limits">
+        <li><strong>Q1:</strong> log home value 2023 on café share 2023, with controls.</li>
+        <li><strong>Q2 Model A (do cafés follow prices?):</strong> café-share change 2019 to 2023 on price growth 2014 to 2019, with café share 2019 and controls.</li>
+        <li><strong>Q2 Model B (do cafés lead prices?):</strong> price growth 2019 to 2023 on café-share change 2014 to 2019, with log home value 2019 and controls.</li>
+        <li><strong>Q3:</strong> correlations between new-permit café share and price growth, plus a regression with controls, for 99 classified areas.</li>
+        <li><strong>Spatial check:</strong> Moran's I on the residuals, using queen contiguity. Because it was significant, I re-ran each model as a spatial error model.</li>
+      </ul>
+      <p>White-collar share and bachelor's-degree share correlate at 0.98, so I use only white-collar share, which my instructor suggested as a control for likely home workers.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="fig tone-paper" id="f1" aria-labelledby="f1-h" data-chapter="Four kinds of ZIP area" data-fig="1">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">1</span>
+    <div>
+      <h2 id="f1-h"><span class="sr-only">Figure 1: </span>Four kinds of ZIP area</h2>
+      <p class="fig-lede">Splitting every area at the median change in cafés and in prices gives four groups. Cafés rose without prices in the most white-collar one.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><img src="assets/a3_map1_slide.png" width="2560" height="1440" alt="Map of New York City ZIP areas coloured by four groups: both rising, cafés only, prices only, and neither, with a legend. Cafés-only areas cluster in Manhattan and north Brooklyn. Prices-only areas are mostly in Queens, the Bronx and Staten Island."></div>
+    <figcaption>Change in café share of eating places (County Business Patterns) and change in home value (Zillow), 2014 to 2023. Medians: café share +3.3 points; home value +32.8 log points. 165 ZIP areas. Map by the author in kepler.gl. Boundaries: NYC Modified ZIP Code Tabulation Areas.</figcaption>
+  </figure>
+  <div class="tablewrap" style="max-height:none;margin-top:20px">
+    <table>
+      <caption class="sr-only">Average change in café share and home value, and white-collar share, by group</caption>
+      <thead><tr><th>Group</th><th>Areas</th><th>Café share change (points)</th><th>Home value change (log points)</th><th>White-collar share (%)</th></tr></thead>
+      <tbody>
+        <tr><td>Both rising</td><td>39</td><td>+6.8</td><td>+48.1</td><td>36.4</td></tr>
+        <tr><td>Cafés only</td><td>43</td><td>+6.8</td><td>+3.8</td><td>54.4</td></tr>
+        <tr><td>Prices only</td><td>43</td><td>&minus;1.4</td><td>+49.7</td><td>33.7</td></tr>
+        <tr><td>Neither</td><td>40</td><td>&minus;1.3</td><td>+4.2</td><td>49.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="fig-text">
+    <p><strong>What it shows.</strong> The four groups are almost equal in size, which is what a median split produces, so the interesting part is who is in them. The "cafés only" group, where cafés grew but prices barely moved, has the highest white-collar share (54%) and 17 of its 43 areas are in Manhattan. The "prices only" group has the lowest white-collar share (34%) and is mostly Queens, Staten Island and the Bronx. Only 3 of the 41 Manhattan areas in the sample are in "both rising".</p>
+    <p><strong>How it was made.</strong> For each area I subtract the 2014 café share from the 2023 share and take the difference in log home value over the same years. I then mark each as above or below the median of the 165 areas. The map is a descriptive picture. The models below test the same idea with controls.</p>
+  </div>
+</div>
+</section>
+
+<section class="fig tone-oat" id="f2" aria-labelledby="f2-h" data-chapter="What the models find" data-fig="2">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">2</span>
+    <div>
+      <h2 id="f2-h"><span class="sr-only">Figure 2: </span>What the models find</h2>
+      <p class="fig-lede">The only clear link between cafés and prices is the one without controls. Once residents are accounted for, the intervals include zero.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><picture><source media="(max-width: 700px)" srcset="assets/a3_fig2_coefficients_stacked.png" width="1208" height="1808"><img src="assets/a3_fig2_coefficients.png" width="2466" height="834" alt="Three panels of coefficient estimates with 95% confidence intervals, each with four rows: no controls, with controls, without Manhattan, spatial error model. In the first panel the no-controls estimate is clearly positive and the others straddle zero. In the second panel all four straddle zero. In the third, only the no-controls estimate is clearly negative."></picture></div>
+    <figcaption>Standardised effects: how many standard deviations the outcome moves when the first variable rises by one standard deviation. Dots are estimates and lines are 95% confidence intervals. Grey rows have no controls; brown rows include income, white-collar share, renters, non-Hispanic white share, no-vehicle share, log population and borough. n = 168 (Q1), 164 (Q2A), 165 (Q2B); fewer without Manhattan. Chart by the author.</figcaption>
+  </figure>
+  <div class="fig-text">
+    <p><strong>Q1, level.</strong> Across 168 areas, each extra point of café share goes with 2.2% higher home values (95% CI 1.2% to 3.1%) when nothing else is controlled. With resident characteristics in the model it falls to 0.5% (CI &minus;0.3% to +1.2%). Without Manhattan it is 0.15% (CI &minus;0.4% to +0.7%). A spatial error model gives 0.55% (CI &minus;0.1% to +1.2%). The new-permit café share behaves differently: with controls it is positive (+1.4% per point, CI +0.2% to +2.5%, 101 areas), but outside Manhattan it is +0.5% and the interval includes zero (CI &minus;0.7% to +1.7%, 70 areas). So the level link is weak, and it depends on Manhattan.</p>
+    <p><strong>Q2, timing.</strong> In Model A, faster price growth from 2014 to 2019 does not predict a bigger café gain from 2019 to 2023 (+0.01 points per log point, CI &minus;0.04 to +0.06). In Model B, a larger café gain from 2014 to 2019 goes with slightly slower later price growth, but the interval includes zero (&minus;0.24 log points per point, CI &minus;0.51 to +0.03). Without controls Model B is clearly negative (CI &minus;0.82 to &minus;0.10), and that disappears once residents are included. By the decision rule in my proposal, both coefficients being unclear means <strong>no clear order</strong>. That is an inconclusive result, not proof that the two are unrelated.</p>
+    <p><strong>Why the controls matter.</strong> The area's white-collar share, income and renter share all move together and with price, so a café's apparent link to prices is largely a link to who lives there. White-collar share, income, share of renters and share with no vehicle overlap strongly (variance inflation factors of 6 to 16), so I do not read individual control coefficients. Dropping the no-vehicle variable does not change the café result.</p>
+    <p><strong>How it was made.</strong> Each row is a separate regression. For the standardised effects I multiply the coefficient and its interval by the standard deviation of the first variable and divide by that of the second, so the three panels share a scale.</p>
+  </div>
+</div>
+</section>
+
+<section class="fig tone-paper" id="f3" aria-labelledby="f3-h" data-chapter="Newest openings" data-fig="3">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">3</span>
+    <div>
+      <h2 id="f3-h"><span class="sr-only">Figure 3: </span>Where the newest cafés are opening</h2>
+      <p class="fig-lede">New café permits are less common where prices rose fastest and more common where white-collar residents live.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><picture><source media="(max-width: 700px)" srcset="assets/a3_fig3_recent_openings_stacked.png" width="1208" height="1688"><img src="assets/a3_fig3_recent_openings.png" width="2294" height="894" alt="Two scatter plots of 99 ZIP areas with café share of new permits on the vertical axis. On the left, against home value change 2014 to 2019, points slope downward (r = minus 0.41). On the right, against white-collar share, points slope upward (r = plus 0.54). Manhattan areas are highlighted."></picture></div>
+    <figcaption>Café share of new permits, January 2023 to October 2026, against change in home value 2014 to 2019 (left) and white-collar share of residents (right). 99 ZIP areas with 30 or more new permits and a Zillow series. Data: NYC Department of Health; Zillow Research; American Community Survey 2015 to 2019. Chart by the author.</figcaption>
+  </figure>
+  <div class="fig-text">
+    <p><strong>What it shows.</strong> New-permit café share correlates negatively with price growth from 2014 to 2019 (r = &minus;0.41) and from 2014 to 2023 (r = &minus;0.35), and weakly with 2019 to 2023 growth (r = &minus;0.16, not clear). It correlates positively with white-collar share (r = +0.54). Spearman rank correlations are almost the same, so no single outlier drives the result.</p>
+    <p><strong>How it was made.</strong> A regression with controls helps separate the two. With white-collar share, income, renter share and borough in the model, early price growth has no clear link to new café share (&minus;0.03 points per log point, CI &minus;0.09 to +0.04), while white-collar share keeps a positive coefficient of about 0.12 to 0.14 points per percentage point (the interval just touches zero in one model and excludes it in the other). The negative raw correlation is partly a Manhattan effect: those areas had slow price growth from 2014 to 2019 and many new cafés, so they sit at the top left of the chart. Outside Manhattan the correlation is weaker but still negative (r = &minus;0.26, 68 areas), and white-collar share stays positive (r = +0.49). New cafés do not open where prices have already climbed. They open where the white-collar residents are.</p>
+  </div>
+</div>
+</section>
+
+<section class="fig tone-oat" id="f4" aria-labelledby="f4-h" data-chapter="Spatial check" data-fig="4">
+<div class="wrap">
+  <div class="fig-head">
+    <span class="fig-num" aria-hidden="true">4</span>
+    <div>
+      <h2 id="f4-h"><span class="sr-only">Figure 4: </span>A check on neighbouring areas</h2>
+      <p class="fig-lede">Model errors cluster in space, so I re-ran the models with a spatial error term. The conclusions did not change.</p>
+    </div>
+  </div>
+  <figure class="fig-visual">
+    <div class="frame"><img src="assets/a3_map2_slide.png" width="2560" height="1440" alt="Map of New York City ZIP areas coloured by model error from the Q1 regression. Brown areas have higher home values than predicted and blue areas lower, with a legend. Colours cluster, for example blue along the Hudson in upper Manhattan and brown across parts of north Brooklyn and Queens."></div>
+    <figcaption>Error from the Q1 model with controls: actual minus predicted log home value 2023. Brown is higher than predicted, blue is lower. 168 ZIP areas. Map drawn in Python and styled to match the kepler.gl maps; AI-assisted.</figcaption>
+  </figure>
+  <div class="fig-text">
+    <p><strong>What it shows.</strong> Moran's I on the residuals is +0.24 for Q1 (p &lt; 0.001), &minus;0.19 for Model A (p &lt; 0.001) and +0.15 for Model B (p = 0.007), so errors are not independent between neighbouring ZIP areas. Neighbours tend to share errors in the price-level model and to differ in the café-change model. Ordinary standard errors would therefore be too optimistic.</p>
+    <p><strong>How it was made.</strong> I built queen-contiguity weights from the ZIP polygons and tested the residuals with 9,999 permutations. I then fitted spatial error models by maximum likelihood. The key coefficients barely move: Q1 +0.55% per point (CI &minus;0.1% to +1.2%), Model A +0.02 (CI &minus;0.03 to +0.07) and Model B &minus;0.21 (CI &minus;0.58 to +0.16). None is clear, as before.</p>
+  </div>
+</div>
+</section>
+
+<section class="close dark" id="meaning" aria-labelledby="meaning-h" data-chapter="What this suggests">
+  <div class="wrap close-grid">
+    <div class="close-copy">
+      <h2 id="meaning-h">What this suggests</h2>
+      <p>In New York City ZIP areas, I find no clear evidence that cafés arrive before price rises or after them. What does line up with new cafés is who lives in the area.</p>
+      <p>The results were consistent with all three hypotheses, with a caveat for H1: the new-permit café share kept a small positive link to home values with controls, though it did not hold outside Manhattan. The main limit on the timing result is the data. I have three snapshots of prices and café counts, the later period includes the pandemic, and small ZIP areas have noisy café shares.</p>
+      <p>This does not show that cafés are irrelevant to neighbourhood change. It shows that, here, a café opening does not tell you more about price growth than the residents already do.</p>
+    </div>
+    <figure class="close-photo">
+      <div class="photo-frame"><img src="assets/park-at-kims-wide.jpg" width="673" height="360" alt="The black awning and glass front of Park at Kims, with two people sitting outside on a bench." data-parallax></div>
+      <figcaption>Park at Kims, 119 Elizabeth Street. Photo from The Roadbook blog.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="after tone-paper" id="policy" aria-labelledby="policy-h" data-chapter="Policy implications">
+  <div class="wrap">
+    <h2 id="policy-h">Policy implications</h2>
+    <div class="two-up">
+      <div class="prose">
+        <p><strong>Do not use cafés as an early-warning sign of displacement.</strong> If café entry reflects who already lives in an area, it will flag areas with many white-collar residents, which are not the areas where prices rose fastest. Planning and housing agencies that track displacement risk would do better with direct measures of tenant vulnerability, such as the share of rent-stabilised units, eviction filings and housing-maintenance complaints.</p>
+        <p><strong>Look where prices actually rose.</strong> The fastest price growth between 2014 and 2023 was in Queens, Staten Island and the Bronx, mostly in areas with fewer white-collar residents and few new cafés. Affordability programmes and tenant protections that follow the visible signs of change would miss them.</p>
+      </div>
+      <div class="prose">
+        <p><strong>Treat new cafés as a consequence of local demand.</strong> My results give no support for restricting café openings to slow price rises, and no support for counting on them to raise values. Small-business support for independent cafés and other storefronts is better argued on commercial-rent and affordability grounds.</p>
+        <p><strong>Publish better data.</strong> The inspection file lists only active restaurants and has about three years of history. A public record of permit dates and closures by ZIP area would let researchers and the city measure openings and closings properly. Zillow's index leaves out co-ops, which matters in Manhattan, and a public alternative at ZIP level would help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="after tone-oat" id="ethics" aria-labelledby="ethics-h" data-chapter="Ethics and AI use">
+  <div class="wrap">
+    <h2 id="ethics-h">Ethics and AI use</h2>
+    <div class="two-up">
+      <div class="prose">
+        <h3>Ethical issues in the data and analysis</h3>
+        <p>This project uses data that was not designed for research, and the readings on urban big data and ethics point to several issues. Boyd and Crawford (2012) caution that big data is not objective, that bigger is not always better, and that data loses meaning out of context. The inspection file was built to enforce food-safety rules. It lists only active restaurants and treats an initial inspection as an opening, so it can miss closures and mismeasure timing. Zillow's index is a modelled estimate that omits co-ops and is thinnest in Manhattan, where the café pattern is strongest.</p>
+        <p>Bowker and Star (2000) show that classifications embed values. A "café" here is whatever an owner labels "Coffee/Tea" or the Census codes as NAICS 722515. A bakery or a bodega with an espresso machine may sit elsewhere, and a chain counts the same as an immigrant-owned shop. "White-collar" is a Census occupation grouping, and choosing it as a marker decides whose work counts.</p>
+      </div>
+      <div class="prose">
+        <p>All results describe ZIP areas, not people, and should not be read as statements about any resident (the ecological fallacy). Following Zook and colleagues (2017), I treat privacy as more than a yes or no. The inspection data is public, but it names small, often owner-run businesses, so I map areas without naming any business and I flag ZIP areas with few permits.</p>
+        <p>D'Ignazio and Klein (2020) ask who benefits from a finding. A "café signal" could help investors pick neighbourhoods for investment, or add pressure on residents and small businesses. I report café openings as a pattern and not as a cause of rising prices, and my results do not support using cafés to predict price growth.</p>
+        <h3>AI use</h3>
+        <p>I used Claude (Anthropic) to help prepare the data, write and run the analysis code, draft the figures and edit the text. I chose the research question and hypotheses, and checked key figures against the source files and by re-computing the main coefficients independently. The scripts and results are available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="after tone-paper" id="limits" aria-labelledby="limits-h" data-chapter="Limits">
+  <div class="wrap">
+    <h2 id="limits-h">Limits to keep in mind</h2>
+    <ul class="limits">
+      <li>All results are associations across ZIP areas. They show which change comes first on average, not what causes it, and they do not describe individuals.</li>
+      <li>I have three snapshots (2014, 2019, 2023) of prices and café counts. The 2019 to 2023 window includes the pandemic, when prices in Manhattan fell.</li>
+      <li>County Business Patterns counts only employer establishments, so small cafés with no payroll are missing. Small ZIP areas have noisy shares, which causes mean reversion (the 2019 café share has a strong negative coefficient in Model A). Weighting by the number of eating places did not change the timing results.</li>
+      <li>Income, white-collar share, renters and no-vehicle share are strongly correlated, so individual control coefficients are unreliable. The key results do not depend on which of these I include.</li>
+      <li>The census figures are 2015 to 2019 estimates with margins of error that I have not shown, and are older than the café and price changes they are used to explain.</li>
+      <li>Many models were run on about 165 areas. A few borderline results (such as the permit-share link to home values) could arise by chance.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="after tone-oat" id="refs" aria-labelledby="refs-h" data-chapter="References">
+  <div class="wrap">
+    <h2 id="refs-h">References</h2>
+    <div class="refs">
+      <p>Boyd, D., &amp; Crawford, K. (2012). Critical questions for big data. <em>Information, Communication &amp; Society, 15</em>(5), 662&ndash;679.</p>
+      <p>Bowker, G. C., &amp; Star, S. L. (2000). <em>Sorting things out: Classification and its consequences</em>. MIT Press.</p>
+      <p>D'Ignazio, C., &amp; Klein, L. F. (2020). <em>Data feminism</em>. MIT Press.</p>
+      <p>Glaeser, E., Kim, H., &amp; Luca, M. (2018). Nowcasting gentrification: Using Yelp data to quantify neighborhood change. <em>AEA Papers and Proceedings, 108</em>, 77&ndash;82.</p>
+      <p>Papachristos, A., Smith, C., Scherer, M., &amp; Fugiero, M. (2011). More coffee, less crime? Gentrification and neighborhood crime rates in Chicago, 1991 to 2005. <em>City &amp; Community, 10</em>(3), 215&ndash;240.</p>
+      <p>Zook, M., Barocas, S., boyd, d., Crawford, K., Keller, E., Gangadharan, S. P., et al. (2017). Ten simple rules for responsible big data research. <em>PLoS Computational Biology, 13</em>(3), e1005399.</p>
+      <p>Data: NYC Department of Health and Mental Hygiene, Restaurant Inspection Results (NYC Open Data); U.S. Census Bureau, County Business Patterns (ZIP Code Business Patterns) 2014, 2019 and 2023, and American Community Survey 5-year estimates 2015 to 2019; Zillow Research, Home Value Index by ZIP; NYC Modified ZIP Code Tabulation Areas (NYC Open Data).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <p class="foot-title">Lattes and Landlords</p>
+    <p>Omar Malas, GGR 377 Urban Data Analytics, Department of Geography &amp; Planning, University of Toronto.</p>
+    <p>Assignment 3: Urban research with big data, due December 11, 2026. &middot; <a href="index.html">Part 1: the story map</a></p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
