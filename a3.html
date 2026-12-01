@@ -51,8 +51,10 @@
     <div>
       <div class="prose">
         <p>Cafés are often read as an early sign of neighbourhood change. Papachristos and colleagues (2011) linked coffee shops to gentrification in Chicago, and Glaeser, Kim and Luca (2018) found with Yelp data that new cafés predict later price growth. Part 1 of this project mapped the pattern across New York City and suggested something different: cafés cluster where white-collar residents live, and home values rose most in other places. Part 2 tests that more carefully.</p>
+        <p><strong>Why it matters for cities.</strong> Planners, housing agencies and small-business groups often treat new cafés as a warning sign of displacement, or as a sign of a neighbourhood's success. If cafés follow residents and do not lead prices, then watching cafés will point agencies to the wrong places. This page asks whether the signal holds up.</p>
         <p><strong>Research question.</strong> Do cafés and juice bars arrive in New York City ZIP areas before home values rise, or after, and do cafés still tell us anything about home values once we account for who lives there?</p>
         <p>I split it into three parts. <strong>Q1 (level):</strong> are café-heavy ZIP areas more expensive, comparing areas with similar residents? <strong>Q2 (timing):</strong> do cafés follow price growth, lead it, or both? <strong>Q3 (recent openings):</strong> are the newest café-type permits (2023 to October 2026) appearing where prices had already risen?</p>
+        <p><strong>Roadmap.</strong> The next section describes the data and how I cleaned and joined it. Figures 1 to 4 then show the findings: a map of the ZIP areas, the regression results, the newest openings and a spatial check. A discussion of what the findings suggest follows, then policy implications, ethics and AI use, and the limits of the analysis.</p>
       </div>
       <ul class="hyp">
         <li><span class="hyp-tag">H1</span><span><strong>Level.</strong> Café share is positively correlated with home values, but the link shrinks toward zero once white-collar share, income, renting and other resident characteristics are controlled for.</span></li>
@@ -94,6 +96,13 @@
       <p>White-collar share and bachelor's-degree share correlate at 0.98, so I use only white-collar share, which my instructor suggested as a control for likely home workers.</p>
     </div>
   </div>
+  <h3 style="margin-top:2.2rem">Cleaning, joins and missing data</h3>
+  <ul class="limits">
+    <li><strong>Joins.</strong> Every source was joined at the ZIP-area level, not the individual record: 177 NYC modified ZIP code tabulation areas. Six areas combine two or more ZIP codes, where I averaged Zillow prices and population-weighted the census values. The join is many-to-one (several ZIP codes to one area).</li>
+    <li><strong>Missing data.</strong> Four areas with fewer than 5,000 residents were dropped, leaving 173. Nine more have no Zillow series, so the models use 164 to 168 areas depending on the years needed. For the permit analysis, 102 areas have 30 or more new permits, and 99 of those also have a price series.</li>
+    <li><strong>Small counts and outliers.</strong> Five areas have fewer than 10 eating places in at least one year, so their café shares swing: one fell by 25 points. Income is top-coded at $250,001. I kept these areas rather than dropping them, and checked the results without Manhattan and with a spatial error model. Weighting areas by their number of eating places did not change the timing results.</li>
+    <li><strong>Gaps in the sources.</strong> The inspection file lists only active restaurants, so it has no closures. County Business Patterns counts only employer establishments. Zillow leaves out co-ops. The census figures are from 2015 to 2019.</li>
+  </ul>
 </div>
 </section>
 
@@ -142,6 +151,18 @@
     <div class="frame"><picture><source media="(max-width: 700px)" srcset="assets/a3_fig2_coefficients_stacked.png" width="1208" height="1808"><img src="assets/a3_fig2_coefficients.png" width="2466" height="834" alt="Three panels of coefficient estimates with 95% confidence intervals, each with four rows: no controls, with controls, without Manhattan, spatial error model. In the first panel the no-controls estimate is clearly positive and the others straddle zero. In the second panel all four straddle zero. In the third, only the no-controls estimate is clearly negative."></picture></div>
     <figcaption>Standardised effects: how many standard deviations the outcome moves when the first variable rises by one standard deviation. Dots are estimates and lines are 95% confidence intervals. Grey rows have no controls; brown rows include income, white-collar share, renters, non-Hispanic white share, no-vehicle share, log population and borough. n = 168 (Q1), 164 (Q2A), 165 (Q2B); fewer without Manhattan. Chart by the author.</figcaption>
   </figure>
+  <div class="tablewrap" style="max-height:none;margin-top:20px">
+    <table>
+      <caption class="sr-only">Regression coefficients for the café variable in each model</caption>
+      <thead><tr><th>Model</th><th>Café variable</th><th>No controls (95% CI)</th><th>With controls (95% CI)</th><th>n</th></tr></thead>
+      <tbody>
+        <tr><td>Q1: log home value 2023 (% per café point)</td><td>Café share 2023</td><td>+2.16 (+1.21, +3.11)</td><td>+0.47 (&minus;0.28, +1.22)</td><td>168</td></tr>
+        <tr><td>Q2A: café change 2019&ndash;23 (points)</td><td>Price growth 2014&ndash;19 (log pts)</td><td>&minus;0.01 (&minus;0.04, +0.03)</td><td>+0.01 (&minus;0.04, +0.06)</td><td>164</td></tr>
+        <tr><td>Q2B: price growth 2019&ndash;23 (log pts)</td><td>Café change 2014&ndash;19 (points)</td><td>&minus;0.46 (&minus;0.82, &minus;0.10)</td><td>&minus;0.24 (&minus;0.51, +0.03)</td><td>165</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fig-note" style="font-size:.9rem;margin-top:8px">Table 1. Coefficient on the café (or price) variable from OLS with robust standard errors. Controls are white-collar share, income, renters, non-Hispanic white share, no-vehicle share, log population and borough. R&sup2; with controls: Q1 0.62, Q2A 0.17, Q2B 0.41.</p>
   <div class="fig-text">
     <p><strong>Q1, level.</strong> Across 168 areas, each extra point of café share goes with 2.2% higher home values (95% CI 1.2% to 3.1%) when nothing else is controlled. With resident characteristics in the model it falls to 0.5% (CI &minus;0.3% to +1.2%). Without Manhattan it is 0.15% (CI &minus;0.4% to +0.7%). A spatial error model gives 0.55% (CI &minus;0.1% to +1.2%). The new-permit café share behaves differently: with controls it is positive (+1.4% per point, CI +0.2% to +2.5%, 101 areas), but outside Manhattan it is +0.5% and the interval includes zero (CI &minus;0.7% to +1.7%, 70 areas). So the level link is weak, and it depends on Manhattan.</p>
     <p><strong>Q2, timing.</strong> In Model A, faster price growth from 2014 to 2019 does not predict a bigger café gain from 2019 to 2023 (+0.01 points per log point, CI &minus;0.04 to +0.06). In Model B, a larger café gain from 2014 to 2019 goes with slightly slower later price growth, but the interval includes zero (&minus;0.24 log points per point, CI &minus;0.51 to +0.03). Without controls Model B is clearly negative (CI &minus;0.82 to &minus;0.10), and that disappears once residents are included. By the decision rule in my proposal, both coefficients being unclear means <strong>no clear order</strong>. That is an inconclusive result, not proof that the two are unrelated.</p>
@@ -194,9 +215,10 @@
 <section class="close dark" id="meaning" aria-labelledby="meaning-h" data-chapter="What this suggests">
   <div class="wrap close-grid">
     <div class="close-copy">
-      <h2 id="meaning-h">What this suggests</h2>
+      <h2 id="meaning-h">Discussion: what this suggests</h2>
       <p>In New York City ZIP areas, I find no clear evidence that cafés arrive before price rises or after them. What does line up with new cafés is who lives in the area.</p>
       <p>The results were consistent with all three hypotheses, with a caveat for H1: the new-permit café share kept a small positive link to home values with controls, though it did not hold outside Manhattan. The main limit on the timing result is the data. I have three snapshots of prices and café counts, the later period includes the pandemic, and small ZIP areas have noisy café shares.</p>
+      <p>These are correlations, and a correlation does not show cause. Even the one clear link, between café share and home values without controls, is the kind of association that a third factor, here who lives in the area, can produce. It matters for cities because the places where prices rose fastest (Queens, Staten Island and the Bronx) are not the places where cafés opened, so a café-based signal would miss them.</p>
       <p>This does not show that cafés are irrelevant to neighbourhood change. It shows that, here, a café opening does not tell you more about price growth than the residents already do.</p>
     </div>
     <figure class="close-photo">
@@ -234,6 +256,7 @@
       <div class="prose">
         <p>All results describe ZIP areas, not people, and should not be read as statements about any resident (the ecological fallacy). Following Zook and colleagues (2017), I treat privacy as more than a yes or no. The inspection data is public, but it names small, often owner-run businesses, so I map areas without naming any business and I flag ZIP areas with few permits.</p>
         <p>D'Ignazio and Klein (2020) ask who benefits from a finding. A "café signal" could help investors pick neighbourhoods for investment, or add pressure on residents and small businesses. I report café openings as a pattern and not as a cause of rising prices, and my results do not support using cafés to predict price growth.</p>
+        <p>Zook and colleagues (2017) also remind us that metrics do not only measure a city: deciding what to count helps define what the city is, and who belongs in it. Labelling ZIP areas as &ldquo;cafés only&rdquo; or &ldquo;prices only&rdquo; could stigmatise them, and the groups are built from medians, so an area just below the line looks very different from one just above it. I therefore describe the groups by their characteristics and do not rank neighbourhoods. The ZIP boundaries also shape the results (the modifiable areal unit problem): a different geography could give a different pattern.</p>
         <h3>AI use</h3>
         <p>I used Claude (Anthropic) to help prepare the data, write and run the analysis code, draft the figures and edit the text. I chose the research question and hypotheses, and checked key figures against the source files and by re-computing the main coefficients independently. The scripts and results are available on request.</p>
       </div>
